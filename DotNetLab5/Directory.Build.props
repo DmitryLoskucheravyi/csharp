@@ -1,0 +1,12 @@
+<Project>
+  <!-- Спільні налаштування для всіх трьох проєктів ЛР5 (.NET Framework 4.8, як у прикладі викладача) -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Дозволяє зібрати проєкт навіть без встановленого .NET Framework 4.8 Developer Pack -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

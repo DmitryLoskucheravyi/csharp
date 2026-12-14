@@ -1,0 +1,116 @@
+@startuml DotNetLab1
+' Діаграма класів ЛР1. Рендер: https://www.plantuml.com/plantuml або розширення PlantUML у VS Code
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+hide empty members
+
+abstract class MusicalInstrument {
+  - _name : string
+  - _manufacturer : string
+  - _material : string
+  - _price : decimal
+  - _yearOfInvention : int
+  + {static} CreatedCount : int «get; private set»
+  + Name : string «get; set»
+  + Manufacturer : string «get; set»
+  + Material : string «get; set»
+  + Price : decimal «get; set»
+  + YearOfInvention : int «get; set»
+  # MusicalInstrument()
+  # MusicalInstrument(name : string, manufacturer : string)
+  # MusicalInstrument(name : string, manufacturer : string, material : string, price : decimal, yearOfInvention : int)
+  # MusicalInstrument(other : MusicalInstrument)
+  + {abstract} Sound() : void
+  + {abstract} Show() : void
+  + {abstract} Desc() : void
+  + {abstract} History() : void
+  + ShowInfo() : void «virtual»
+  + ToString() : string «override»
+}
+
+class Violin {
+  - _stringsCount : int
+  - _size : string
+  + StringsCount : int
+  + Size : string
+  + HasBow : bool
+  + Violin()
+  + Violin(name : string, manufacturer : string, price : decimal)
+  + Violin(name : string, manufacturer : string, price : decimal, stringsCount : int, size : string, hasBow : bool)
+  + Violin(other : Violin)
+  + Sound() : void «override»
+  + Show() : void «override»
+  + Desc() : void «override»
+  + History() : void «override»
+  + ShowInfo() : void «override»
+}
+
+class Trombone {
+  - _tubeLengthCm : double
+  + TubeLengthCm : double
+  + Type : TromboneType
+  + HasFAttachment : bool
+  + Trombone()
+  + Trombone(name : string, manufacturer : string, price : decimal)
+  + Trombone(name : string, manufacturer : string, price : decimal, tubeLengthCm : double, type : TromboneType, hasFAttachment : bool)
+  + Trombone(other : Trombone)
+  + Sound() : void «override»
+  + Show() : void «override»
+  + Desc() : void «override»
+  + History() : void «override»
+  + ShowInfo() : void «override»
+  - {static} TypeToText(type : TromboneType) : string
+}
+
+class Ukulele {
+  - _stringsCount : int
+  + Type : UkuleleType
+  + StringsCount : int
+  + Ukulele()
+  + Ukulele(name : string, manufacturer : string, price : decimal)
+  + Ukulele(name : string, manufacturer : string, price : decimal, type : UkuleleType, stringsCount : int)
+  + Ukulele(other : Ukulele)
+  + Sound() : void «override»
+  + Show() : void «override»
+  + Desc() : void «override»
+  + History() : void «override»
+  + ShowInfo() : void «override»
+  - {static} TypeToText(type : UkuleleType) : string
+}
+
+class Cello {
+  - _size : string
+  - _endpinLengthCm : int
+  + Size : string
+  + EndpinLengthCm : int
+  + Cello()
+  + Cello(name : string, manufacturer : string, price : decimal)
+  + Cello(name : string, manufacturer : string, price : decimal, size : string, endpinLengthCm : int)
+  + Cello(other : Cello)
+  + Sound() : void «override»
+  + Show() : void «override»
+  + Desc() : void «override»
+  + History() : void «override»
+  + ShowInfo() : void «override»
+}
+
+enum TromboneType {
+  Alto
+  Tenor
+  Bass
+}
+
+enum UkuleleType {
+  Soprano
+  Concert
+  Tenor
+  Baritone
+}
+
+MusicalInstrument <|-- Violin
+MusicalInstrument <|-- Trombone
+MusicalInstrument <|-- Ukulele
+MusicalInstrument <|-- Cello
+Trombone --> TromboneType
+Ukulele --> UkuleleType
+@enduml
